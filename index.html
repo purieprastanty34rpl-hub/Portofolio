@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Industrial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mint': '#B7E5CD',
+                        'sage': '#8ABEB9',
+                        'navy': '#305669',
+                        'rust': '#C1785A'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+        
+        .texture-overlay {
+            background-image: url('data:image/svg+xml,%3Csvg width="100" height="100" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" /%3E%3C/filter%3E%3Crect width="100" height="100" filter="url(%23noise)" opacity="0.05"/%3E%3C/svg%3E');
+        }
+        
+        .industrial-grid {
+            background-image: 
+                linear-gradient(rgba(48, 86, 105, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(48, 86, 105, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+        
+        .industrial-shadow {
+            box-shadow: 8px 8px 0px rgba(48, 86, 105, 0.3);
+        }
+        
+        .line-accent {
+            position: relative;
+        }
+        
+        .line-accent::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 60px;
+            height: 3px;
+            background: #C1785A;
+            transform: translateY(-50%);
+        }
+    </style>
+</head>
+<body class="bg-mint text-navy scroll-smooth">
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-navy/95 backdrop-blur-sm z-50 border-b-4 border-rust">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="font-mono text-2xl font-bold text-mint">
+                    &lt;PORTFOLIO/&gt;
+                </div>
+                <div class="hidden md:flex space-x-8 font-mono text-sm">
+                    <a href="#home" class="text-mint hover:text-rust transition-colors duration-300">HOME</a>
+                    <a href="#about" class="text-mint hover:text-rust transition-colors duration-300">ABOUT</a>
+                    <a href="#projects" class="text-mint hover:text-rust transition-colors duration-300">PROJECTS</a>
+                    <a href="#skills" class="text-mint hover:text-rust transition-colors duration-300">SKILLS</a>
+                    <a href="#contact" class="text-mint hover:text-rust transition-colors duration-300">CONTACT</a>
+                </div>
+                <button class="md:hidden text-mint">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center relative overflow-hidden industrial-grid texture-overlay pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="font-mono text-rust text-sm tracking-widest">[DEVELOPER_PORTFOLIO]</div>
+                    <h1 class="text-5xl md:text-7xl font-bold text-navy leading-tight">
+                        INDUSTRIAL<br/>
+                        <span class="text-rust">DESIGN</span><br/>
+                        MEETS CODE
+                    </h1>
+                    <p class="text-xl text-sage leading-relaxed">
+                        Membangun solusi digital dengan presisi dan kekuatan seperti mesin industri.
+                    </p>
+                    <div class="flex gap-4 pt-4">
+                        <a href="#projects" class="bg-rust text-white px-8 py-4 font-mono font-bold hover:bg-navy transition-all duration-300 industrial-shadow hover-scale">
+                            LIHAT KARYA
+                        </a>
+                        <a href="#contact" class="border-4 border-navy text-navy px-8 py-4 font-mono font-bold hover:bg-navy hover:text-mint transition-all duration-300">
+                            HUBUNGI SAYA
+                        </a>
+                    </div>
+                </div>
+                <div class="relative animate-float">
+                    <div class="w-full h-96 bg-navy industrial-shadow relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-rust/20 to-sage/20"></div>
+                        <div class="absolute top-4 left-4 font-mono text-mint text-xs">&lt;CODE&gt;</div>
+                        <div class="absolute bottom-4 right-4 font-mono text-mint text-xs">&lt;/DESIGN&gt;</div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-48 h-48 border-8 border-rust rotate-45 animate-pulse"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="w-full h-96 bg-sage industrial-shadow">
+                        <div class="absolute inset-0 industrial-grid"></div>
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-48 h-48 border-8 border-rust"></div>
+                </div>
+                <div class="space-y-6">
+                    <div class="font-mono text-rust text-sm tracking-widest">[ABOUT_ME]</div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-navy">
+                        ENGINEER & CREATOR
+                    </h2>
+                    <div class="w-20 h-1 bg-rust"></div>
+                    <p class="text-lg text-sage leading-relaxed">
+                        Saya adalah developer yang terinspirasi oleh desain industrial - di mana setiap elemen memiliki fungsi, setiap detail dipertimbangkan, dan keindahan lahir dari efisiensi.
+                    </p>
+                    <p class="text-lg text-sage leading-relaxed">
+                        Dengan pengalaman dalam membangun aplikasi web modern, saya menggabungkan prinsip-prinsip desain yang kokoh dengan teknologi terkini untuk menciptakan solusi yang tidak hanya berfungsi, tetapi juga menginspirasi.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 pt-6">
+                        <div class="text-center p-4 bg-mint">
+                            <div class="text-3
